@@ -60,6 +60,11 @@ hs.hotkey.bind({}, "F17", function()
 	-- hs.application.launchOrFocus("ego lite")
 end)
 
+hs.hotkey.bind({}, "F18", function()
+	hs.application.launchOrFocus("ChatGpt")
+	-- hs.application.launchOrFocus("ego lite")
+end)
+
 -- spoon.SpoonInstall:andUse("ReloadConfiguration")
 -- spoon.ReloadConfiguration:start()
 
