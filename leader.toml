@@ -40,9 +40,11 @@ menu_style = """
 
 [root]
 showTimeout = 3      # 自动隐藏时间，单位秒，默认5秒
+show_timeout = 8     # 菜单停留时间（秒），给按键留出时间
 name = "󰮫 My Leader"
 # 显式指定菜单项顺序
-order = ["a", "s", "o", "p", "q", "b", "x", "h"]
+order = ["a", "s", "o", "p", "q", "b", "x", "h", "u"]
+u = ["hs", "require('modules.clipup').run()", "上传剪贴板图片到 rustfs"]
 p = [
     "url",
     "raycast://extensions/raycast/clipboard-history/clipboard-history",

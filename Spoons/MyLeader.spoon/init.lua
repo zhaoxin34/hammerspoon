@@ -40,6 +40,12 @@ hs.hotkey.bind({}, "F13", function()
 	end
 end)
 
+-- 右 Cmd 按下即呼出菜单（松开后菜单仍停留，可继续按 key）
+local rightCmdKey = require("rightCmdKey")
+rightCmdKey.onRightCmdDown = function()
+	obj.rootMenu:show()
+end
+
 -- 添加鼠标模式
 local mouseMenu = require("mouseMenu")
 local menuItem = require("menuItem")
