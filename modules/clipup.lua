@@ -15,6 +15,23 @@ local function trim(s)
     return (s or ""):gsub("%s+$", "")
 end
 
+-- Hammerspoon 从 launchd 继承的 PATH 只有 /usr/bin:/bin:/usr/sbin:/sbin，
+-- 脚本的 "#!/usr/bin/env python3" 会落到系统 python（没有 boto3），一执行就报错。
+-- hs.task 的环境参数在这个版本不生效，所以用 /bin/sh 显式设置 PATH 再 exec。
+local function launch()
+    local home = os.getenv("HOME") or ""
+    local path = table.concat({
+        home .. "/.pyenv/shims",
+        "/opt/homebrew/bin",
+        "/usr/local/bin",
+        "/usr/bin",
+        "/bin",
+        "/usr/sbin",
+        "/sbin",
+    }, ":")
+    return { "/bin/sh", "-c", "PATH='" .. path .. "' exec '" .. scriptPath() .. "'" }
+end
+
 --- 执行 clipup：成功后把 URL 复制到剪贴板并提示，失败时提示错误
 function obj.run()
     local path = scriptPath()
@@ -23,7 +40,8 @@ function obj.run()
         return
     end
 
-    hs.task.new(path, function(exitCode, stdOut, stdErr)
+    local cmd = launch()
+    hs.task.new(cmd[1], function(exitCode, stdOut, stdErr)
         stdOut = trim(stdOut)
         stdErr = trim(stdErr)
         log.i(string.format("clipup exit=%s out=%q err=%q", tostring(exitCode), stdOut, stdErr))
@@ -37,7 +55,7 @@ function obj.run()
             local msg = (stdErr ~= "" and stdErr) or stdOut
             hs.alert.show("clipup 失败: " .. msg)
         end
-    end):start()
+    end, { cmd[2], cmd[3] }):start()
 end
 
 return obj
